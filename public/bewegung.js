@@ -6,6 +6,26 @@ const cardGroups = document.querySelectorAll('[data-spread]');
 const number = new Intl.NumberFormat('de-CH', { maximumFractionDigits: 0 });
 const clamp = value => Math.min(1, Math.max(0, value));
 
+const comparison = document.querySelector('#vergleich');
+if (comparison) {
+  const form = comparison.querySelector('.metric-form');
+  const select = form.elements.kennzahl;
+  const requestedMetric = new URLSearchParams(window.location.search).get('kennzahl');
+  const metric = requestedMetric === 'pro-kopf' ? 'pro-kopf' : 'gesamt';
+
+  function showMetric() {
+    select.value = metric;
+    comparison.querySelector('h2').textContent = select.selectedOptions[0].textContent;
+    for (const part of comparison.querySelectorAll('[data-kennzahl]')) {
+      part.hidden = part.dataset.kennzahl !== metric;
+    }
+  }
+
+  showMetric();
+  window.addEventListener('pageshow', showMetric);
+  form.hidden = false;
+}
+
 window.addEventListener('wheel', event => {
   if (!motion.matches || !event.cancelable || event.ctrlKey || event.shiftKey ||
       Math.abs(event.deltaX) >= Math.abs(event.deltaY) || event.target.closest?.('select, textarea')) return;

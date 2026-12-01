@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Von der wirtschaftlichen Öffnung bis zu Exporten, Häfen und CO₂. Zwei Wirtschaftswege seit 1990 im Vergleich.">
+  <title>Emissionen | Indien vs. China</title>
+  <link rel="stylesheet" href="../public/style.css">
+
+</head>
+<body>
+  <main id="inhalt" class="wrap chapter">
+        <header class="chapter-heading">
+          <p class="eyebrow">Emissionen</p>
+          <h1>CO₂ im Vergleich</h1>
+          <p class="lead">Die jährlichen CO₂-Emissionen waren 2024 in beiden Ländern höher als 1990. Schalte zwischen der Gesamtmenge und dem Durchschnitt pro Person um.</p>
+        </header>
+        <section class="comparison story-card" id="vergleich" aria-labelledby="vergleich-titel">
+    <h2 id="vergleich-titel">CO₂ gesamt</h2>
+    <details data-kennzahl="gesamt" class="source-info"><summary aria-label="Quellen – CO₂ gesamt" title="Quellen anzeigen"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></summary><ul><li><a href="https://ourworldindata.org/grapher/annual-co2-emissions-per-country?country=IND~CHN&amp;time=1990..2024">Global Carbon Budget (2026), via Our World in Data</a></li></ul></details>
+    <details data-kennzahl="pro-kopf" hidden class="source-info"><summary aria-label="Quellen – CO₂ pro Person" title="Quellen anzeigen"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></summary><ul><li><a href="https://ourworldindata.org/grapher/co-emissions-per-capita?country=IND~CHN&amp;time=1990..2024">Global Carbon Budget (2026), via Our World in Data, mit Bevölkerungsdaten</a></li></ul></details>
+    <form action="#vergleich" method="get" class="metric-form" hidden>
+      <label for="kennzahl">Kennzahl</label>
+      <select id="kennzahl" name="kennzahl">
+        <option value="gesamt" selected>CO₂ gesamt</option>
+        <option value="pro-kopf">CO₂ pro Person</option>
+      </select>
+      <button type="submit">Anzeigen</button>
+    </form>
+    <div data-kennzahl="gesamt">
+      <p class="chart-unit">Jahreswerte in Milliarden Tonnen</p>
+    <div class="chart" aria-hidden="true" data-reveal>
+      <div class="chart-scale"><span>0</span><span>7</span><span>14</span></div>
+      <div class="chart-year">
+        <strong>1990</strong>
+        <div class="chart-bars"><span class="bar bar-india" style="--value:4.172016428571429%"></span><span class="bar bar-china" style="--value:17.773582857142856%"></span></div>
+      </div><div class="chart-year">
+        <strong>2000</strong>
+        <div class="chart-bars"><span class="bar bar-india" style="--value:6.855797142857143%"></span><span class="bar bar-china" style="--value:26.135035714285713%"></span></div>
+      </div><div class="chart-year">
+        <strong>2010</strong>
+        <div class="chart-bars"><span class="bar bar-india" style="--value:11.994452142857144%"></span><span class="bar bar-china" style="--value:62.049128571428575%"></span></div>
+      </div><div class="chart-year">
+        <strong>2024</strong>
+        <div class="chart-bars"><span class="bar bar-india" style="--value:22.68251785714286%"></span><span class="bar bar-china" style="--value:88.5793357142857%"></span></div>
+      </div>
+      <div class="legend"><span><i class="bar-india"></i> Indien</span><span><i class="bar-china"></i> China</span></div>
+    </div>
+    <table>
+      <caption>Ausgewählte Jahre · Milliarden Tonnen</caption>
+      <thead><tr><th scope="col">Jahr</th><th scope="col">Indien</th><th scope="col">China</th></tr></thead>
+      <tbody><tr><th scope="row">1990</th><td>0.58</td><td>2.49</td></tr><tr><th scope="row">2000</th><td>0.96</td><td>3.66</td></tr><tr><th scope="row">2010</th><td>1.68</td><td>8.69</td></tr><tr><th scope="row">2024</th><td>3.18</td><td>12.40</td></tr></tbody>
+    </table>
+    </div>
+    <div data-kennzahl="pro-kopf" hidden>
+      <p class="chart-unit">Jahreswerte in Tonnen pro Person</p>
+    <div class="chart" aria-hidden="true" data-reveal>
+      <div class="chart-scale"><span>0</span><span>5</span><span>10</span></div>
+      <div class="chart-year">
+        <strong>1990</strong>
+        <div class="chart-bars"><span class="bar bar-india" style="--value:6.8%"></span><span class="bar bar-china" style="--value:21.6%"></span></div>
+      </div><div class="chart-year">
+        <strong>2000</strong>
+        <div class="chart-bars"><span class="bar bar-india" style="--value:9.1%"></span><span class="bar bar-china" style="--value:28.8%"></span></div>
+      </div><div class="chart-year">
+        <strong>2010</strong>
+        <div class="chart-bars"><span class="bar bar-india" style="--value:13.5%"></span><span class="bar bar-china" style="--value:64.3%"></span></div>
+      </div><div class="chart-year">
+        <strong>2024</strong>
+        <div class="chart-bars"><span class="bar bar-india" style="--value:21.9%"></span><span class="bar bar-china" style="--value:87.4%"></span></div>
+      </div>
+      <div class="legend"><span><i class="bar-india"></i> Indien</span><span><i class="bar-china"></i> China</span></div>
+    </div>
+    <table>
+      <caption>Ausgewählte Jahre · Tonnen pro Person</caption>
+      <thead><tr><th scope="col">Jahr</th><th scope="col">Indien</th><th scope="col">China</th></tr></thead>
+      <tbody><tr><th scope="row">1990</th><td>0.68</td><td>2.16</td></tr><tr><th scope="row">2000</th><td>0.91</td><td>2.88</td></tr><tr><th scope="row">2010</th><td>1.35</td><td>6.43</td></tr><tr><th scope="row">2024</th><td>2.19</td><td>8.74</td></tr></tbody>
+    </table>
+    </div>
+    <p class="credit">Die Daten erfassen CO₂ aus fossilen Brennstoffen und Industrieprozessen.</p>
+  </section>
+      </main>
+  <footer class="site-footer wrap">
+    <p>Facharbeit Informatik &amp; Wirtschaft</p>
+  </footer>
+  <script src="../public/bewegung.js" defer></script>
+</body>
+</html>

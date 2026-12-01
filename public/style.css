@@ -230,7 +230,7 @@ h1, h2, h3, p { margin: 0; }
 .source-list li + li { margin-top: .45rem; }
 
 .comparison { width: min(90%,56rem); margin-inline: auto; scroll-margin-top: 1rem; }
-.metric-form { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-block: 1.15rem 1.75rem; }
+.metric-form:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-block: 1.15rem 1.75rem; }
 .metric-form label { font-weight: 650; }
 .metric-form select, .metric-form button { min-height: 2.75rem; border: 1px solid #746663; border-radius: 2rem; padding: .5rem 1rem; font: inherit; background: var(--surface); }
 .metric-form button { background: #292020; color: var(--text); font-weight: 700; cursor: pointer; }

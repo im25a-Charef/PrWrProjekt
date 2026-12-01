@@ -25,9 +25,9 @@ Die oben gemessenen Parallax-Zwischenstände stammen aus der Fassung vor der Anp
 
 ## Lokal nachvollziehen
 
-- `node server.mjs` startet die Website unter `http://127.0.0.1:4173/`. `PORT` und `HOST` können für die spätere Bereitstellung gesetzt werden.
-- `node --test server.test.mjs` führt den HTTP-Test auf einem temporären lokalen Port aus. Die Website braucht keine installierten npm-Pakete.
-- `server.mjs` rendert die Seiten. `startseite.mjs` verbindet die Kapitel der Startseite. `wirtschaft.mjs` enthält die Wirtschaftsdaten, Quellen und Diagramme. `site.mjs` rendert den CO₂-Vergleich aus dem Parameter `kennzahl`. `public/bewegung.js` steuert die Scrollanimationen.
+- `index.html` direkt im Browser öffnen. Jedes Kapitel hat eine eigene `index.html` im entsprechenden Unterordner.
+- `public/style.css` enthält das Layout. `public/bewegung.js` steuert die Animationen, Karteninteraktionen und die Auswahl der CO₂-Kennzahl.
+- `node --test site.test.js` prüft die HTML-Dateien, Medienpfade und Datenwerte. Node.js wird nur für diesen Test gebraucht.
 
 ## Vor der Abgabe
 
