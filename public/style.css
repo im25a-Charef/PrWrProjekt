@@ -20,8 +20,10 @@ a { color: inherit; text-underline-offset: .25em; }
 a:hover { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 p { line-height: 1.65; }
-h1, h2, h3, p { margin: 0; }
+h1, h2, h3, h4, h5, p { margin: 0; }
 .wrap { width: min(100% - 2 * var(--gutter), 74rem); margin-inline: auto; }
+.skip-link { position: fixed; z-index: 20; top: .75rem; left: .75rem; padding: .6rem 1rem; border-radius: .6rem; background: var(--text); color: var(--bg); font-weight: 700; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-icon { width: 1.4rem; height: 1.4rem; flex: none; vertical-align: middle; }
 
@@ -34,8 +36,8 @@ h1, h2, h3, p { margin: 0; }
 .hero-flag, .hero-people { position: absolute; left: 0; width: 100%; display: block; overflow: hidden; }
 .hero-flag { top: 0; height: 69%; transform-origin: top center; mask-image: linear-gradient(#000 0 53%,transparent 100%); }
 .hero-people { bottom: 0; height: 70%; transform-origin: bottom center; mask-image: linear-gradient(#000 0 76%,transparent 100%); }
-.hero-copy::before { content: ''; position: absolute; inset: -45% -8%; z-index: -1; pointer-events: none; background: radial-gradient(ellipse,#000b,transparent 72%); }
-.hero-copy { position: relative; isolation: isolate; width: min(90%, 62rem); text-align: center; opacity: var(--title-visibility, 0); }
+.hero-copy::before { content: ''; position: absolute; inset: -45% -8%; z-index: -1; pointer-events: none; background: radial-gradient(ellipse,#000e 20%,#0009 55%,transparent 78%); }
+.hero-copy { position: relative; isolation: isolate; width: min(94%, 90rem); text-align: center; text-shadow: 0 0 .6em #000a; opacity: var(--title-visibility, 0); }
 .hero h1 { font-size: clamp(3.4rem, 8.1vw, 9.5rem); font-weight: 850; line-height: .91; letter-spacing: -.068em; text-transform: uppercase; }
 .hero h1 span { color: #c0ada5; font-size: .45em; text-transform: lowercase; }
 .hero-copy p { margin: 1rem auto 0; max-width: 26rem; color: #cfc1b6; text-wrap: balance; }
@@ -46,37 +48,22 @@ h1, h2, h3, p { margin: 0; }
 .story-statement { max-width: 20ch; margin-inline: auto; text-align: center; font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(2.6rem, 5.7vw, 6.4rem); line-height: 1.04; letter-spacing: -.048em; text-wrap: balance; overflow-wrap: anywhere; }
 .story-hook { max-width: 57ch; margin: 1.8rem auto 0; text-align: center; color: var(--muted); text-wrap: pretty; }
 
-.story-section { padding-block: clamp(4rem, 8.5vw, 9rem); scroll-margin-top: 1.25rem; }
+.story-section { padding-block: clamp(4rem, 8.5vw, 9rem); }
+.story-section, .chapter, .subsection { scroll-margin-top: 1.25rem; }
 .story-heading { text-align: center; margin: 0 auto clamp(1.75rem, 4vw, 4rem); width: 90%; }
-.story-heading > .ui-icon { width: 2rem; height: 2rem; margin-bottom: 1.1rem; color: var(--accent); }
 .story-heading h2 { font-weight: 720; font-size: clamp(2rem, 3.9vw, 4.95rem); letter-spacing: -.06em; line-height: 1.04; text-wrap: balance; }
-.story-heading > p { margin-top: .7rem; color: var(--muted); }
+.story-heading > p { max-width: 65ch; margin: .7rem auto 0; color: var(--muted); }
 .story-card { --card-padding: clamp(1.1rem, 2.45vw, 2rem); position: relative; min-width: 0; border: 1px solid #55262e; border-radius: 1.55rem; padding: var(--card-padding); background: #0c0809; }
-.story-card:has(> .source-info) > :is(figcaption, time, h2, h3, .baseline-copy) { padding-right: 2.8rem; }
+.story-card:has(> .source-info) > :is(figcaption, time, h2, h3, h4) { padding-right: 2.8rem; }
 .source-info { min-width: 0; font-size: .82rem; color: var(--muted); }
 .source-info summary { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; cursor: pointer; color: var(--accent); list-style: none; pointer-events: auto; }
 .source-info summary::-webkit-details-marker { display: none; }
 .source-info summary:hover, .source-info[open] summary { color: var(--text); background: #251215; }
 .source-info ul { margin: .6rem 0 1rem; padding: .65rem 1rem .65rem 1.85rem; border-left: 1px solid #77343d; overflow-wrap: anywhere; }
-.source-info li + li { margin-top: .38rem; }
+.source-info li { padding-block: .4rem; }
 .story-card > .source-info > summary { position: absolute; top: .53rem; right: .53rem; }
-.baseline-box > .source-info { grid-column: 1 / -1; }
-.baseline-box > .source-info:not([open]) { position: absolute; inset: 0; pointer-events: none; }
-.conclusion > .source-info, .wealth-context > .source-info { max-width: 65ch; margin: .55rem auto 0; }
-.startlage { background: linear-gradient(#000,var(--bg) 60%); }
-.baseline-box { width: min(80%, 69rem); margin-inline: auto; display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: clamp(1.4rem, 4vw, 4rem); }
-.baseline-copy h3, .finance-board h3 { font-size: clamp(1.18rem, 1.65vw, 1.8rem); line-height: 1.12; letter-spacing: -.035em; }
-.baseline-copy p { margin-top: .65rem; color: var(--muted); }
-.baseline-table th { font-size: .9rem; }
-.baseline-table th, .baseline-table td { text-align: right; }
-.baseline-table thead { border-top: 1px solid #77343d; }
-.baseline-table td { font-weight: 700; font-size: clamp(1.9rem, 4.4vw, 4rem); letter-spacing: -.055em; }
-.baseline-table td:first-child { color: var(--india); }
-.baseline-table td:last-child { color: var(--china); }
+.finance-board h4 { font-size: clamp(1.18rem, 1.65vw, 1.8rem); line-height: 1.12; letter-spacing: -.035em; }
 .count-up { display: inline-block; font-variant-numeric: tabular-nums; }
-.story-meta { grid-column: 1 / -1; font-size: .82rem; text-align: right; }
-.story-meta p { color: var(--muted); }
-.finances { overflow: clip; }
 .finance-board { display: grid; grid-template-columns: .45fr 1.05fr 1.85fr 1.05fr .45fr; gap: clamp(.55rem, 1.6vw, 2rem); align-items: center; width: min(76%, 86rem); margin-inline: auto; }
 .currency { display: block; width: 100%; }
 .currency-india { color: var(--india); }
@@ -88,7 +75,7 @@ h1, h2, h3, p { margin: 0; }
 .finance-side.glide-left .finance-number { color: var(--china); }
 .finance-side p:last-child { margin-top: .85rem; }
 .finance-center { margin: 0; min-width: 0; padding-inline: clamp(.25rem, 1.4vw, 1.6rem); }
-.finance-center figcaption p, .chart-credit { color: var(--muted); font-size: .8rem; margin-top: .3rem; }
+.finance-center figcaption p { color: var(--muted); font-size: .8rem; margin-top: .3rem; }
 .history-plot .plot-area svg { display: block; width: 100%; margin-top: .8rem; }
 .plot-grid { stroke: var(--line); }
 .plot-marker { stroke: var(--muted); stroke-dasharray: 3 4; }
@@ -96,67 +83,47 @@ h1, h2, h3, p { margin: 0; }
 .history-plot svg polyline { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .plot-india { stroke: var(--india); }
 .plot-china { stroke: var(--china); stroke-dasharray: 6 4; }
-.plot-yuan { stroke: var(--china); }
 .plot-legend { display: flex; flex-wrap: wrap; gap: .65rem; margin-block: .65rem; font-size: .79rem; }
 .plot-legend span::before { content: ''; width: .9rem; display: inline-block; border-top: 2px solid var(--india); margin: 0 .3rem .2rem 0; }
 .plot-legend span:last-child::before { border-top: 2px dashed var(--china); }
-.gdp-values { font-size: .82rem; }
-.gdp-values summary { cursor: pointer; min-height: 2rem; }
-.chart-credit { margin-top: .7rem; }
-.story-period { display: block; margin: 0 0 .65rem; color: var(--accent); font-weight: 650; font-size: .9rem; letter-spacing: .12em; }
 .timeline-rail { margin-bottom: clamp(1.5rem, 3vw, 3.2rem); }
 .history-timeline { width: min(90%, 74rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 0 auto; padding: 0; }
 [data-spread] { --spread-gap: clamp(1.7rem, 5.1vw, 4.5rem); gap: var(--spread-gap); }
 .history-timeline .story-card { align-self: stretch; }
 .history-timeline time { color: var(--accent); font-size: 1.28rem; font-weight: 700; }
-.history-timeline h3 { margin: .55rem 0 .45rem; }
-.history-timeline p, .history-text p, .history-note { color: var(--muted); }
-.history-content { width: min(84%, 58rem); margin-inline: auto; }
-.history-text { max-width: 65ch; margin-inline: auto; }
-.history-text > p + p, .conclusion > p + p { margin-top: 1rem; }
+.history-timeline h4 { margin: .55rem 0 .45rem; }
+.history-timeline p { color: var(--muted); }
 .history-plot, .history-bars { margin: 0; min-width: 0; }
-.history-content > .stat-rail { max-width: 46rem; margin: 2rem auto 1rem; }
 .history-plot figcaption p, .history-bars figcaption p { color: var(--muted); font-size: .86rem; }
 .plot-area { position: relative; isolation: isolate; touch-action: pan-y; user-select: none; }
-.plot-area:focus-within { outline: 1px solid var(--accent); outline-offset: 3px; }
+.plot-area:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
 .plot-index { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; margin: 0; opacity: 0; pointer-events: none; }
 .plot-area:has(.plot-index:not([hidden])) { cursor: crosshair; }
 .plot-cursor[hidden] { display: none; }
 .plot-cursor line { stroke: var(--muted); stroke-dasharray: 3 4; }
 .plot-cursor circle { stroke: #0c0809; stroke-width: 1.3; }
 .point-india { fill: var(--india); }
-.point-china, .point-yuan { fill: var(--china); }
+.point-china { fill: var(--china); }
 .history-plot svg .plot-trace { stroke: white; stroke-width: 6; stroke-dasharray: 1 1; }
 .plot-tooltip { position: absolute; z-index: 2; top: .28rem; left: clamp(4.65rem,var(--plot-x,50%),calc(100% - 4.65rem)); transform: translateX(-50%); padding: .45rem .65rem; border: 1px solid #77343d; border-radius: .7rem; background: #180e10; color: var(--text); box-shadow: 0 .3rem 1rem #0007; font-size: .8rem; line-height: 1.5; white-space: nowrap; pointer-events: none; }
 .plot-tooltip strong, .plot-tooltip span { display: block; }
-.history-note, .history-credit { max-width: 65ch; margin-inline: auto; }
-.history-note { font-size: .91rem; margin-top: 1.3rem; }
-.history-credit { font-size: .8rem; color: var(--muted); margin-top: .8rem; }
 .history-scale { display: flex; justify-content: space-between; margin: 1.25rem 4rem .6rem 4.25rem; color: var(--muted); font-size: .75rem; }
-.history-bars-group + .history-bars-group { margin-top: .9rem; }
-.history-bars-group h4 { color: var(--muted); margin: 0 0 .35rem; }
 .history-bar-row { display: grid; grid-template-columns: 3.8rem minmax(0, 1fr) 3.55rem; align-items: center; gap: .45rem; padding-block: .32rem; font-size: .9rem; }
 .history-bar-row strong { text-align: right; font-variant-numeric: tabular-nums; }
 .history-track { background: #201818; border-left: 1px solid var(--muted); }
 .history-track span { display: block; width: var(--value); height: .67rem; }
 .history-track span, .chart .bar { transform-origin: left center; }
-.history-after-map { margin-top: 2.1rem; }
 .story-image { margin: 0; min-width: 0; }
 .story-image img { display: block; width: 100%; height: auto; border-radius: .95rem; background: #181114; }
 .story-image figcaption { margin-top: .55rem; color: var(--muted); font-size: .78rem; line-height: 1.45; }
-.export-scenes, .swiss-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(90%, 67rem); margin-inline: auto; }
-.export-scene .story-image { margin: 0 0 1rem; }
-.export-scene .story-image img { aspect-ratio: 16 / 9; object-fit: cover; }
-.export-scene > .source-info > summary { background: #0c0809; border: 1px solid #55262e; }
-.export-scene > .source-info > summary:hover, .export-scene > .source-info[open] > summary { background: #251215; }
-.export-scene > h3, .port-scene h3, .swiss-pair h3 { font-size: clamp(1.25rem, 2.05vw, 1.7rem); line-height: 1.2; letter-spacing: -.025em; }
-.export-scene > p, .port-scene p, .swiss-pair p { margin-top: .65rem; color: var(--muted); }
+.swiss-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(90%, 67rem); margin-inline: auto; }
+.port-scene h4, .swiss-pair h4 { font-size: clamp(1.25rem, 2.05vw, 1.7rem); line-height: 1.2; letter-spacing: -.025em; }
 .export-flows { width: min(100%, 46rem); margin: clamp(2.7rem, 6vw, 5.5rem) auto 0; }
-.export-flows > h3 { font-size: clamp(1.3rem, 3vw, 1.95rem); letter-spacing: -.04em; }
+.export-flows > h4 { font-size: clamp(1.3rem, 3vw, 1.95rem); letter-spacing: -.04em; }
 .interaction-hint { margin-block: .4rem .8rem; color: var(--muted); font-size: .86rem; }
 .export-flow { --flow-color: var(--china); margin-top: 1.5rem; }
 .flow-india { --flow-color: var(--india); }
-.export-flow h4 { color: var(--flow-color); margin: 0 0 .7rem; }
+.export-flow h5 { color: var(--flow-color); margin: 0 0 .7rem; }
 .export-flow ol { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .45rem; list-style: none; margin: 0; padding: 0; text-align: center; }
 .export-flow ol::before { content: ''; position: absolute; inset: calc(1.375rem - 1px) 16.667% auto; border-top: 2px solid var(--flow-color); opacity: .65; transform-origin: left; z-index: -1; }
 .flow-india ol::before { border-top-style: dashed; }
@@ -173,10 +140,11 @@ h1, h2, h3, p { margin: 0; }
 .world-map-graphic .map-region:focus-visible { stroke: var(--text); }
 .world-map-graphic .map-marker:is([data-hovered],:focus-visible,[data-selected]) .map-marker-hit { fill: currentColor; fill-opacity: .2; }
 .world-map-graphic .map-marker:focus-visible .map-marker-hit { stroke: var(--text); stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
-.world-map-graphic :is(.map-leader,.map-label,.map-country-label) { visibility: hidden; pointer-events: none; }
+.world-map-graphic :is(.map-leader,.map-label) { visibility: hidden; pointer-events: none; }
+.world-map-graphic .map-country-label { pointer-events: none; }
 .world-map-graphic .map-marker:is([data-hovered],:focus-visible,[data-selected]) > :is(.map-leader,.map-label),
-.world-map-graphic:has([data-map-place="india"]:is([data-hovered],:focus-visible,[data-selected])) [data-map-country="india"],
-.world-map-graphic:has([data-map-place="china"]:is([data-hovered],:focus-visible,[data-selected])) [data-map-country="china"] { visibility: visible; }
+.world-map-graphic:has([data-map-place="india"]:is([data-hovered],:focus-visible,[data-selected])) .map-label[data-map-country="india"],
+.world-map-graphic:has([data-map-place="china"]:is([data-hovered],:focus-visible,[data-selected])) .map-label[data-map-country="china"] { visibility: visible; }
 .world-map-graphic .map-label { pointer-events: visible; }
 .world-map figcaption { margin: .55rem auto 0; max-width: 52rem; }
 .map-selection > div:not([hidden]) { max-width: 60ch; margin-block: .65rem; padding-inline-start: .9rem; border-inline-start: 1px solid var(--line); }
@@ -188,44 +156,24 @@ h1, h2, h3, p { margin: 0; }
 .story-info button { min-height: 2.75rem; padding: 0; border: 0; background: transparent; color: var(--text); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: .25em; }
 .story-info button:hover { color: var(--accent); }
 .port-scene { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); align-items: center; gap: clamp(1rem, 4vw, 3rem); margin-top: clamp(2rem, 5vw, 4rem); }
-.wealth-context { margin-bottom: clamp(2rem, 5vw, 4rem); }
 .wealth-board { width: min(90%, 84rem); grid-template-columns: .35fr 1fr 2.45fr 1fr .35fr; }
 .wealth-board .finance-number { font-size: clamp(1.6rem, 3.05vw, 4rem); }
-.energy-scene { width: min(90%, 52rem); margin-bottom: 1.65rem; }
+.energy-scene { width: min(90%, 56rem); margin-bottom: 1.65rem; }
 .energy-scene img { aspect-ratio: 2.1; object-fit: cover; }
-.energy-pair { width: min(90%, 52rem); display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); margin: auto; }
-.energy-pair h3 { font-size: 1.4rem; color: var(--india); }
-.energy-pair article:last-child h3 { color: var(--china); }
-.energy-pair p { margin: .6rem 0; color: var(--muted); }
-.energy-pair a, .conclusion .source-list { font-size: .9rem; }
-.emission-story .comparison { width: min(84%, 56rem); margin-inline: auto; }
-.swiss-takeaway, .swiss-story > .source-info { width: min(90%, 65ch); margin: 1.2rem auto 0; }
+.swiss-takeaway { width: min(90%, 65ch); margin: 1.2rem auto 0; }
 .swiss-takeaway { color: var(--muted); }
-.conclusion { width: min(84%, 56rem); margin-inline: auto; }
-.conclusion > p { max-width: 62ch; margin-inline: auto; color: var(--muted); }
-.conclusion .source-list { max-width: 62ch; margin-inline: auto; }
 
 .eyebrow { font-size: .74rem; font-weight: 750; text-transform: uppercase; letter-spacing: .17em; color: var(--india); }
 .chapter-heading h1 { margin-top: .8rem; font-size: clamp(2.3rem, 5.4vw, 5rem); letter-spacing: -.055em; font-weight: 720; line-height: 1; text-wrap: balance; }
 .lead { max-width: 61ch; color: var(--muted); margin-top: 1.25rem; font-size: clamp(1rem, 1.8vw, 1.19rem); }
 
-.chapter { padding-block: clamp(1.5rem, 6vw, 4rem) 4.5rem; }
 .chapter-heading { margin-block: clamp(2.5rem, 7vw, 6rem) clamp(1.8rem, 5vw, 3.5rem); }
 .chapter-heading h1 { hyphens: auto; }
-.paired { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.panel { padding: clamp(1rem, 4%, 2.5rem) 0; }
-.panel h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -.045em; }
-.panel h3 { margin: .9rem 0 .5rem; font-size: 1.15rem; }
-.panel > p, .article-copy > p { color: var(--muted); }
-.panel.india { --accent: var(--india); }
-.panel.china { --accent: var(--china); }
-.panel.india, .panel.china { border-top-color: var(--accent); }
-.panel .display-date { color: var(--accent); line-height: 1.1; font-size: clamp(2.75rem, 7vw, 5.5rem); font-weight: 720; letter-spacing: -.065em; margin-top: .7rem; }
 .credit { margin-top: 1rem; font-size: .875rem; color: var(--muted); }
 .credit a, .article-copy a { color: var(--text); }
-.explainer { margin-top: 1.5rem; max-width: 62ch; color: var(--muted); }
 .article-copy { max-width: 65ch; }
-.article-copy h2 { margin-block: 1.8rem .55rem; }
+.article-copy h2 { margin-block: 2rem .55rem; font-size: clamp(1.3rem, 2.4vw, 1.75rem); letter-spacing: -.03em; }
+.article-copy > p { color: var(--muted); }
 .source-list { line-height: 1.55; padding-left: 1.2rem; }
 .source-list li + li { margin-top: .45rem; }
 
@@ -250,10 +198,175 @@ h1, h2, h3, p { margin: 0; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 caption { text-align: left; color: var(--muted); margin-bottom: .45rem; font-size: .875rem; }
 th, td { padding: .6rem .3rem; border-bottom: 1px solid var(--line); text-align: right; }
+th { hyphens: manual; }
 th:first-child { text-align: left; }
 
 .site-footer { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.2rem; padding-block: .8rem 1.6rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
 .site-footer p { margin-right: auto; }
+.subpage { padding-block: clamp(1.5rem, 6vw, 4rem) 4.5rem; }
+.back-link { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: 1.5rem; }
+
+/* Kapitel und Unterkapitel */
+.chapter { padding-top: clamp(4rem, 8vw, 8rem); }
+.chapter-india { --accent: var(--india); }
+.chapter-china { --accent: var(--china); }
+.chapter-intro { width: min(90%, 60rem); margin: 0 auto clamp(2rem, 5vw, 4.5rem); text-align: center; }
+.chapter-number { display: block; margin-bottom: .7rem; color: var(--accent); font-size: .9rem; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
+.chapter-intro h2 { font-size: clamp(2.3rem, 5vw, 5.5rem); font-weight: 720; letter-spacing: -.06em; line-height: 1; text-wrap: balance; }
+.chapter-india .chapter-intro h2, .chapter-china .chapter-intro h2 { color: var(--accent); }
+.chapter-intro p { max-width: 60ch; margin: 1rem auto 0; color: var(--muted); }
+.subsection { width: min(90%, 72rem); margin-inline: auto; padding-block: clamp(2.75rem, 6vw, 5.5rem); border-top: 1px solid var(--line); }
+.chapter-china .subsection { border-top-style: dashed; }
+.subsection-heading { max-width: 65ch; margin-bottom: clamp(1.4rem, 3vw, 2.4rem); }
+.subsection-number { display: block; margin-bottom: .35rem; color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+.subsection-heading h3 { font-size: clamp(1.6rem, 3vw, 2.6rem); font-weight: 700; letter-spacing: -.045em; line-height: 1.08; text-wrap: balance; }
+.subsection-lead { margin-top: .6rem; font-size: clamp(1.02rem, 1.5vw, 1.2rem); text-wrap: pretty; }
+.subsection-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.subsection-body-single { grid-template-columns: minmax(0, 65ch); }
+.subsection-text > p { max-width: 65ch; color: var(--muted); }
+.subsection-text > p + p { margin-top: 1rem; }
+.subsection-text strong { color: var(--text); }
+.subsection-visual { display: grid; gap: 1.25rem; min-width: 0; }
+.subsection > .timeline-rail { margin: clamp(2rem, 4vw, 3rem) 0 0; }
+.subsection .history-timeline { width: 100%; }
+.subsection .history-timeline h4 { font-size: 1.12rem; }
+.timeline-source { margin-top: .4rem; }
+.story-card h4 { font-size: 1.12rem; line-height: 1.25; letter-spacing: -.015em; }
+.chart-note { margin-top: .7rem; color: var(--muted); font-size: .86rem; line-height: 1.5; }
+
+/* Kennzahlen pro Land */
+.metric-block { position: relative; margin-bottom: clamp(1.6rem, 3.5vw, 2.6rem); }
+.metric-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: 0 1.5rem; margin: 0; padding-right: 3rem; border-top: 2px solid var(--accent); }
+.chapter-china .metric-row { border-top-style: dashed; }
+.metric { padding: .9rem 0 .2rem; }
+.metric dt { color: var(--muted); font-size: .86rem; line-height: 1.35; }
+.metric dd { margin: 0; }
+.metric-value { margin-top: .3rem; color: var(--accent); font-size: clamp(1.7rem, 3.2vw, 2.6rem); font-weight: 740; letter-spacing: -.05em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.metric-unit { margin-top: .25rem; color: var(--muted); font-size: .8rem; line-height: 1.35; }
+.metric-block > .source-info > summary { position: absolute; top: .35rem; right: 0; }
+.metric-block > .source-info ul { margin-top: .9rem; }
+
+/* Reformschritte */
+.reform-steps { list-style: none; margin: 1.4rem 0 0; padding: 0; border-left: 2px solid var(--accent); }
+.chapter-china .reform-steps { border-left-style: dashed; }
+.reform-steps li { display: grid; grid-template-columns: 3rem 1fr; gap: .8rem; padding: .4rem 0 .4rem 1rem; }
+.reform-steps time { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+.reform-steps p { color: var(--muted); line-height: 1.45; }
+
+/* Bilder und Karten in Unterkapiteln */
+.branch-image img { aspect-ratio: 16 / 9; object-fit: cover; }
+.locator-map img { background: #0a0707; border: 1px solid var(--line); }
+.subsection-visual .export-flows { margin-top: .5rem; }
+.subsection :is(.world-map, .port-scene, .swiss-pair) { width: 100%; }
+.subsection .swiss-pair { margin-top: clamp(2rem, 4vw, 3rem); }
+.subsection .swiss-takeaway { width: auto; max-width: 65ch; margin: 1.2rem 0 0; }
+.swiss-pair p, .port-scene p { margin-top: .65rem; color: var(--muted); }
+.swiss-source { max-width: 65ch; margin-top: .4rem; }
+.swiss-figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-block: clamp(2rem, 4vw, 3rem); }
+.bar-swiss { background: var(--muted); }
+
+/* Branchenanteile */
+.sector-chart { margin: 0; }
+.sector-chart figcaption p { color: var(--muted); font-size: .86rem; }
+.sector-row { display: grid; grid-template-columns: 3.2rem 1fr; align-items: center; gap: .5rem; margin-top: .8rem; font-size: .9rem; }
+.sector-bar { display: flex; height: 1.4rem; background: #201818; border-left: 1px solid var(--muted); transform-origin: left center; }
+.sector-bar span { width: var(--value); }
+.sector-bar span + span { border-left: 2px solid #0c0809; }
+.sector-agr { background: color-mix(in srgb, var(--accent) 32%, #0c0809); }
+.sector-ind { background: var(--accent); }
+.sector-srv { background: repeating-linear-gradient(135deg, var(--accent) 0 3px, color-mix(in srgb, var(--accent) 40%, #0c0809) 3px 6px); }
+.sector-legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: .8rem 0 0 3.7rem; font-size: .8rem; }
+.sector-legend span { display: flex; align-items: center; gap: .4rem; }
+.sector-legend i { width: .9rem; height: .7rem; }
+.sector-table { margin-top: 1rem; font-size: .85rem; table-layout: fixed; }
+.sector-table th { overflow-wrap: break-word; }
+.sector-table th:first-child { width: 3.4rem; }
+
+/* Vergleichstabellen */
+.criteria-wrap { margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+.table-scroll { overflow-x: auto; }
+.criteria-table { font-size: .92rem; }
+.criteria-table :is(th, td) { overflow-wrap: break-word; }
+.criteria-table td { hyphens: auto; }
+.criteria-table caption { padding-right: 3rem; }
+.criteria-table th[scope="row"] { font-weight: 500; text-align: left; }
+.criteria-unit { display: block; color: var(--muted); font-size: .78rem; }
+.criteria-group th { padding-top: 1.3rem; border-bottom-color: #77343d; font-weight: 700; text-align: left; }
+.criteria-group a { display: inline-block; margin-left: .55rem; color: var(--muted); font-size: .82rem; font-weight: 500; }
+.value-india { color: var(--india); }
+.value-china { color: var(--china); }
+td:is(.value-india, .value-china) { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ways-table :is(th, td) { text-align: left; vertical-align: top; }
+.ways-table td { color: var(--muted); }
+.compare-block { max-width: 65ch; margin: clamp(2.5rem, 5vw, 4rem) 0 1.4rem; }
+.compare-title { font-size: clamp(1.3rem, 2.4vw, 1.9rem); letter-spacing: -.035em; }
+.compare-text { margin-top: .5rem; color: var(--muted); }
+.subsection .finance-board { width: 100%; }
+.comparison > h4 { font-size: clamp(1.4rem, 2.6vw, 2rem); letter-spacing: -.035em; }
+.chapter-statement { max-width: 24ch; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(1.8rem, 3.6vw, 3.2rem); line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
+.ways-table { margin-top: .2rem; }
+#quintessenz .criteria-wrap { margin-top: clamp(2rem, 4vw, 3rem); }
+
+/* Leitfragen und Fazit */
+.leitfragen-intro { background: #000; padding-top: 0; }
+.question-list { width: min(90%, 56rem); margin-inline: auto; }
+.question-main { padding-bottom: 1.4rem; border-bottom: 1px solid var(--line); font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(1.6rem, 3.2vw, 2.6rem); line-height: 1.15; text-wrap: balance; }
+.question-label { display: block; margin-bottom: .45rem; color: var(--accent); font-family: Geist, Inter, system-ui, sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.question-subs { list-style: none; margin: 0; padding: 0; }
+.question-subs li { padding: 1.1rem 0; border-bottom: 1px solid var(--line); font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.45; }
+.question-link { margin-top: 1.2rem; }
+.question-link a, .sources-cta a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.answer-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 1.75rem); margin-bottom: clamp(2rem, 4vw, 3rem); }
+.answer-card:first-child { grid-column: 1 / -1; }
+.answer-label { display: block; margin-bottom: .45rem; color: var(--accent); font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.answer-card h4 { font-size: clamp(1.15rem, 1.8vw, 1.4rem); }
+.answer-card p { max-width: 65ch; margin-top: .7rem; color: var(--muted); }
+.sources-cta { margin-top: 2rem; }
+.sources-cta a { padding: .5rem 1.2rem; border: 1px solid #746663; border-radius: 2rem; font-weight: 650; text-decoration: none; }
+.sources-cta a:hover { background: #292020; }
+
+/* "Wo bin ich?": Rad am linken Rand, JS setzt --shift (Mitte) und --d (Abstand zum aktuellen Eintrag) */
+.scrollspy { position: fixed; z-index: 5; left: .5rem; inset-block: 0; margin-block: auto; width: 10.5rem; height: min(18rem, 70svh); padding-inline: .5rem; overflow: clip; pointer-events: none; opacity: 0; visibility: hidden; mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); }
+.scrollspy.is-on, .scrollspy:has(:focus-visible) { opacity: 1; visibility: visible; }
+.scrollspy ol { position: relative; margin: 0; padding: 0; list-style: none; transform: translateY(var(--shift, 0px)); }
+.scrollspy li { padding-block: .5rem; transform-origin: left center; opacity: max(0, calc(1 - var(--d, 0) * .3)); scale: max(.72, calc(1 - var(--d, 0) * .14)); }
+.scrollspy li[data-far] { opacity: 0; }
+.scrollspy li[data-far] a { pointer-events: none; }
+.scrollspy a { display: block; color: var(--muted); font-size: .85rem; line-height: 1.3; text-decoration: none; overflow-wrap: anywhere; pointer-events: auto; }
+.scrollspy a:hover, .scrollspy a[aria-current] { color: var(--text); }
+.scrollspy a[aria-current] { font-size: 1rem; }
+.scrollspy a:focus-visible { outline: 2px solid var(--tint, var(--text)); outline-offset: 2px; border-radius: .25rem; }
+.spy-chapter { display: block; font-size: .7rem; font-weight: 750; letter-spacing: .17em; text-transform: uppercase; }
+.scrollspy a[aria-current] .spy-chapter { color: var(--tint, var(--muted)); }
+[data-chapter="indien"] { --tint: var(--india); }
+[data-chapter="china"] { --tint: var(--china); }
+.scrollspy:has(:focus-visible) li { opacity: 1; scale: 1; }
+.scrollspy:has(:focus-visible) li a { pointer-events: auto; }
+.scrollspy:has(:focus-visible) a { color: var(--text); }
+
+/* Platz im linken Rand, wo der Inhalt zu breit für Rand plus Rad ist */
+@media (min-width: 68.76rem) and (max-width: 93.7rem) {
+  #einstieg, .chapter { padding-left: 9rem; }
+}
+
+/* Schmal: nur der aktuelle Eintrag als kleine Marke unten links, nicht anklickbar */
+@media (max-width: 68.75rem) {
+  .scrollspy { inset: auto auto .75rem .75rem; margin: 0; width: auto; max-width: calc(100vw - 1.5rem); height: auto; padding: 0; overflow: visible; mask-image: none; }
+  .scrollspy ol { transform: none; }
+  .scrollspy li { padding: .35rem .65rem; border: 1px solid var(--line); border-radius: .6rem; background: #050404e6; opacity: 1; scale: 1; }
+  .scrollspy li:not(.is-current) { display: none; }
+  .scrollspy a { display: flex; gap: .6rem; align-items: baseline; font-size: .8rem; pointer-events: none; }
+  .scrollspy.is-idle { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scrollspy { transition: opacity .4s, visibility 0s .4s; }
+  .scrollspy.is-on, .scrollspy:has(:focus-visible) { transition-delay: 0s; }
+  .scrollspy.is-idle { transition: opacity .6s; }
+  .scrollspy ol { transition: transform .55s cubic-bezier(.2, .72, .2, 1); }
+  .scrollspy li { transition: opacity .45s, scale .45s; }
+  .scrollspy a, .spy-chapter { transition: color .45s; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .hero { min-height: 198svh; }
@@ -270,8 +383,8 @@ th:first-child { text-align: left; }
   .glide-right { --dx: -2.6rem; --dy: 0px; --glide-delay: .13s; }
   .glide-left { --dx: 2.6rem; --dy: 0px; --glide-delay: .22s; }
   .glide-up { --dx: 0px; --dy: 2.4rem; --glide-delay: .29s; }
-  .can-reveal :is(.glide-left,.glide-right,.glide-up), .baseline-box.can-reveal { opacity: 0; }
-  .is-visible :is(.glide-left,.glide-right,.glide-up), .baseline-box.is-visible { animation: glide-in .98s cubic-bezier(.2,.72,.2,1) var(--glide-delay,0s) both; }
+  .can-reveal :is(.glide-left,.glide-right,.glide-up) { opacity: 0; }
+  .is-visible :is(.glide-left,.glide-right,.glide-up) { animation: glide-in .98s cubic-bezier(.2,.72,.2,1) var(--glide-delay,0s) both; }
   @keyframes glide-in {
     from { opacity: 0; transform: translate(var(--dx,0px), var(--dy,1.1rem)); }
     to { opacity: 1; transform: translate(0,0); }
@@ -290,16 +403,16 @@ th:first-child { text-align: left; }
   .history-plot.can-reveal .plot-trace { stroke-dashoffset: 1; }
   .history-plot.is-visible .plot-trace { animation: draw-line 1.35s ease-out both; }
   .history-plot.is-visible .plot-data { animation: plot-fade 1.05s ease-out both; }
-  .history-bars.can-reveal .history-track span, .chart.can-reveal .bar { transform: scaleX(0); }
-  .history-bars.is-visible .history-track span, .chart.is-visible .bar { animation: bar-fill .95s cubic-bezier(.2,.72,.25,1) both; }
+  .history-bars.can-reveal .history-track span, .chart.can-reveal .bar, .sector-chart.can-reveal .sector-bar { transform: scaleX(0); }
+  .history-bars.is-visible .history-track span, .chart.is-visible .bar, .sector-chart.is-visible .sector-bar { animation: bar-fill .95s cubic-bezier(.2,.72,.25,1) both; }
   .history-bars.is-visible .history-bar-row:last-child .history-track span, .chart.is-visible .bar-china { animation-delay: .11s; }
   @keyframes plot-fade { from { opacity: .25; } to { opacity: 1; } }
   @keyframes bar-fill { from { opacity: .35; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
 }
 
 @media (min-width: 43.01rem) and (min-height: 46rem) and (prefers-reduced-motion: no-preference) {
-  .timeline-rail, .history-content > .stat-rail { padding-bottom: 1.75rem; }
-  .history-timeline, .history-content > .stat-rail > .story-card { position: sticky; top: 1.1rem; }
+  .timeline-rail { padding-bottom: 1.75rem; }
+  .history-timeline { position: sticky; top: 1.1rem; }
 }
 
 @media (min-width: 43.01rem) and (prefers-reduced-motion: no-preference) {
@@ -309,8 +422,12 @@ th:first-child { text-align: left; }
   [data-spread] > :last-child { translate: calc(-1 * var(--gap-travel)) 0; }
 }
 
+@media (min-width: 43.01rem) {
+  .hero h1 { white-space: nowrap; }
+}
+
 @media (max-width: 62rem) {
-  .baseline-box, .finance-board { width: 88%; }
+  .subsection-body, .swiss-figures, .answer-list { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 43rem) {
@@ -319,16 +436,22 @@ th:first-child { text-align: left; }
   .hero-people { height: 64%; }
   .hero h1 { font-size: clamp(2.7rem, 11vw, 4.8rem); }
   .hero-copy p { margin-top: .75rem; font-size: .94rem; }
+  /* Unten über der Kleidung statt über den Gesichtern, mit Platz für den Scroll-Hinweis */
+  .hero-copy { align-self: end; margin-bottom: calc(clamp(1.5rem, 6svh, 4.4rem) + 4.75rem); }
   .story-statement { font-size: clamp(2rem, 8.9vw, 3.15rem); }
-  .baseline-box, .paired { grid-template-columns: 1fr; }
-  .history-timeline, .export-scenes, .swiss-pair, .port-scene { grid-template-columns: 1fr; gap: 1.6rem; }
+  .history-timeline, .swiss-pair, .port-scene, .answer-list { grid-template-columns: 1fr; gap: 1.6rem; }
+  .answer-card:first-child { grid-column: auto; }
   .finance-board { grid-template-columns: .24fr 1fr 1fr .24fr; }
   .finance-center { grid-column: 1 / -1; grid-row: 2; }
   .world-map-graphic .map-label { font-size: 22px; }
   .world-map-graphic .map-marker circle:not(.map-marker-hit) { r: 5.3px; }
-  .world-map-graphic :is([data-map-place="zurich"],[data-map-place="yangshan"]) .map-marker-hit { r: 17px; }
+  /* Treffflächen ≥ 24 px bei 390 px Breite. Nhava Sheva und Bengaluru liegen nah beieinander: ihre Flächen sind nach aussen verschoben, damit sie sich nicht überdecken. */
+  .world-map-graphic .map-marker-hit { r: 30px; }
+  .world-map-graphic [data-map-place="nhava"] .map-marker-hit { cx: 585px; cy: 157px; }
+  .world-map-graphic [data-map-place="bengaluru"] .map-marker-hit { cx: 625px; cy: 200px; }
   .export-flow li > strong { font-size: .84rem; }
-  .energy-pair { gap: 1.6rem; grid-template-columns: 1fr; }
   .history-plot svg text { font-size: 16px; }
-  .history-content > .stat-rail { margin-inline: -.4rem; }
+  .criteria-table { font-size: .84rem; }
+  .criteria-table :is(th, td) { padding-inline: .2rem; }
+  .criteria-group a { margin-left: .35rem; }
 }

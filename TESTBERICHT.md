@@ -4,11 +4,11 @@
 
 | Testfall | Erwartung | Beobachtung |
 | --- | --- | --- |
-| Startseite, Kapitel und Medien | Die Startseite und alle fünf Unterseiten liefern HTTP 200. Beide Titelbilder und das Stylesheet sind abrufbar. | Automatisierter Test bestanden. Beide Bilder waren in der Browser-Vorschau sichtbar. |
+| Startseite, Kapitel und Medien | Die Startseite und die Quellenseite liefern HTTP 200. Beide Titelbilder und das Stylesheet sind abrufbar. | Automatisierter Test bestanden. Beide Bilder waren in der Browser-Vorschau sichtbar. |
 | Kennzahl wechseln | Diagramm, Tabelle, Einheit und Quellenlink entsprechen der ausgewählten Kennzahl. | Wechsel per Eingabetaste von Gesamtwerten zu Pro-Kopf-Werten und per Klick zurück. Die Tabelle zeigte für 2024 zuerst 2.19 und 8.74 Tonnen pro Person und danach 3.18 und 12.40 Milliarden Tonnen für Indien und China. Der automatisierte Test prüfte Daten, Einheit und den Pro-Kopf-Quellenlink. |
 | Unbekannte Kennzahl oder Seitenadresse | Eine unbekannte Kennzahl zeigt die Standardansicht. Eine unbekannte Seite liefert HTTP 404. | Automatisierter Test bestanden. |
-| Layout auf Handy und Tablet | Beide Bilder laden. Startseite, Kapitelnavigation und Vergleichstabelle passen ohne horizontales Scrollen. | Bei 375 und 768 CSS-Pixeln geprüft. Beide Bilder waren geladen und beide Seiten passten in die verfügbare Breite. Das Emissionskapitel liess sich aus der Startseitennavigation öffnen. |
-| Scrollgeschichte | Alle Kapitel folgen auf der Startseite. Klickbare Links führen zu den zitierten Quellen. | Im Browser und per HTTP geprüft. Der CO₂-Wechsel zeigte die Pro-Kopf-Werte auf `/?kennzahl=pro-kopf#vergleich`. |
+| Layout auf Handy und Tablet | Beide Bilder laden. Startseite und Vergleichstabelle passen ohne horizontales Scrollen. | Bei 375 und 768 CSS-Pixeln geprüft. Beide Bilder waren geladen und die Startseite passte in die verfügbare Breite. |
+| Scrollgeschichte | Alle Kapitel folgen auf der Startseite. Klickbare Links führen zu den zitierten Quellen. | Im Browser und per HTTP geprüft. Der CO₂-Wechsel zeigte die Pro-Kopf-Werte auf `/?kennzahl=pro-kopf#co2-vergleich`. |
 | Vollbildeinstieg | Die Bildfläche füllt den ersten Viewport. Der Titel erscheint nach dem ersten Scrollen. | Bei 960 × 780 CSS-Pixeln war die Bildfläche 780 Pixel hoch. Die Deckkraft des Titels war beim Einstieg 0 und nach 240 Pixeln Scrollen 1. |
 | Bildtiefe und Übergang | Beide Länder bewegen sich seitlich gleich weit. Flaggen gehen schneller in die Tiefe als die Personen. Der Einstieg blendet in Schwarz aus. | Nach 240 Pixeln Scrollen lagen die horizontalen Verschiebungen bei −27.2 und +27.2 Pixeln. Pro Land verschob sich die Flagge vertikal um −85.2 Pixel und skalierte auf 91.1 Prozent. Die Personen lagen bei −34.7 Pixeln und 97.4 Prozent. Nach 600 Pixeln waren Bilder und Titel ausgeblendet. |
 | Serifentext nach dem Einstieg | Die Forschungsfrage wird beim Scrollen nacheinander lesbar. | Im Browser stieg die Deckkraft von links nach rechts zeitversetzt. Beim getesteten Zwischenstand lag das erste Wort bei 1 und das letzte bei 0.87. |
@@ -21,11 +21,11 @@
 | Wiederholbare Scrollanimation | Verlässt ein animierter Abschnitt den Bildschirm ganz, beginnt seine Animation beim Wiedererscheinen von vorne. | Die Exportlinie war nach dem Wegscrollen wieder bei Breite null und startete beim Zurückscrollen erneut. Der BIP-Zähler für China zeigte zuerst 13’862, ausserhalb der Ansicht 0 und beim erneuten Eintritt wieder einen Zwischenwert. |
 | Kleine Bildschirme | Der Einstieg bleibt bildfüllend und die Seite passt in die Breite. | Bei 375 × 812 CSS-Pixeln waren beide Bildkompositionen sichtbar und die Einstiegsfläche war 812 Pixel hoch. Bei 319, 375 und 960 Pixeln Viewportbreite entsprach die Inhaltsbreite der verfügbaren Breite. Die Einstellung für reduzierte Bewegung wurde im Code geprüft. |
 
-Die oben gemessenen Parallax-Zwischenstände stammen aus der Fassung vor der Anpassung des Scrolltempos. In der aktuellen Fassung bewegt ein Mausradimpuls von 763 CSS-Pixeln die Seite um 496 Pixel. Der Scrollweg für das Intro nimmt bei derselben Viewporthöhe von 580 auf 748 Pixel zu.
+Die Seite scrollt wieder im normalen Tempo des Browsers; das verlangsamte Mausrad-Scrollen wurde entfernt. Der Scrollweg für das Intro nimmt bei derselben Viewporthöhe von 580 auf 748 Pixel zu.
 
 ## Lokal nachvollziehen
 
-- `index.html` direkt im Browser öffnen. Jedes Kapitel hat eine eigene `index.html` im entsprechenden Unterordner.
+- `index.html` direkt im Browser öffnen. Alle Kapitel stehen auf dieser einen Seite, die Quellen in `quellen/index.html`.
 - `public/style.css` enthält das Layout. `public/bewegung.js` steuert die Animationen, Karteninteraktionen und die Auswahl der CO₂-Kennzahl.
 - `node --test site.test.js` prüft die HTML-Dateien, Medienpfade und Datenwerte. Node.js wird nur für diesen Test gebraucht.
 

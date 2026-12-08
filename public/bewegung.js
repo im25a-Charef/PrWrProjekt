@@ -6,35 +6,31 @@ const cardGroups = document.querySelectorAll('[data-spread]');
 const number = new Intl.NumberFormat('de-CH', { maximumFractionDigits: 0 });
 const clamp = value => Math.min(1, Math.max(0, value));
 
-const comparison = document.querySelector('#vergleich');
+const comparison = document.querySelector('#co2-vergleich');
 if (comparison) {
   const form = comparison.querySelector('.metric-form');
   const select = form.elements.kennzahl;
-  const requestedMetric = new URLSearchParams(window.location.search).get('kennzahl');
-  const metric = requestedMetric === 'pro-kopf' ? 'pro-kopf' : 'gesamt';
+  const requested = () => new URLSearchParams(window.location.search).get('kennzahl') === 'pro-kopf' ? 'pro-kopf' : 'gesamt';
 
-  function showMetric() {
+  function showMetric(metric = requested()) {
     select.value = metric;
-    comparison.querySelector('h2').textContent = select.selectedOptions[0].textContent;
+    comparison.querySelector('#co2-vergleich-titel').textContent = select.selectedOptions[0].textContent;
     for (const part of comparison.querySelectorAll('[data-kennzahl]')) {
       part.hidden = part.dataset.kennzahl !== metric;
     }
   }
 
   showMetric();
-  window.addEventListener('pageshow', showMetric);
+  window.addEventListener('pageshow', () => showMetric());
+  // Ohne JS lädt das Formular die Seite neu, mit JS wechselt die Auswahl direkt.
+  select.addEventListener('change', () => {
+    showMetric(select.value);
+    const url = new URL(window.location.href);
+    url.searchParams.set('kennzahl', select.value);
+    history.replaceState(null, '', url);
+  });
   form.hidden = false;
 }
-
-window.addEventListener('wheel', event => {
-  if (!motion.matches || !event.cancelable || event.ctrlKey || event.shiftKey ||
-      Math.abs(event.deltaX) >= Math.abs(event.deltaY) || event.target.closest?.('select, textarea')) return;
-
-  const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
-    : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? window.innerHeight : 1;
-  event.preventDefault();
-  window.scrollBy({ top: event.deltaY * unit * 0.65, behavior: 'instant' });
-}, { passive: false });
 
 if (stage) {
   let scheduled = false;
@@ -107,7 +103,7 @@ if (storyInfo) {
     if (!selectedPlace) return;
 
     selectedPlace.setAttribute('data-selected', '');
-    mapDetails.querySelector('h3').textContent = selectedPlace.dataset.infoTitle;
+    mapDetails.querySelector('h4').textContent = selectedPlace.dataset.infoTitle;
     mapDetails.querySelector('p').textContent = selectedPlace.dataset.infoText;
   }
 
@@ -190,9 +186,12 @@ for (const plot of document.querySelectorAll('.plot-area')) {
   input.addEventListener('blur', hidePoint);
   plot.addEventListener('pointermove', nearestPoint);
   plot.addEventListener('pointerdown', event => {
+    // Sonst verschiebt der Tipp den Fokus vom Regler weg und blendet den Wert gleich wieder aus.
+    event.preventDefault();
     nearestPoint(event);
     input.focus({ preventScroll: true });
   });
+  plot.addEventListener('mousedown', event => event.preventDefault());
   plot.addEventListener('pointerleave', () => {
     if (document.activeElement !== input) hidePoint();
   });
@@ -254,4 +253,98 @@ if ('IntersectionObserver' in window) {
   }
   motion.addEventListener('change', updateMotion);
   updateMotion();
+}
+
+// "Wo bin ich?": Navigation links, aus den data-nav-label-Abschnitten gebaut. Ohne JS fehlt sie nur.
+const spyTargets = [...document.querySelectorAll('[data-nav-label]')];
+if (spyTargets.length) {
+  const footer = document.querySelector('.site-footer');
+  const nav = document.createElement('nav');
+  const list = document.createElement('ol');
+  const items = spyTargets.filter(target => !target.classList.contains('chapter')).map(target => {
+    const chapter = target.closest('.chapter');
+    const li = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = `#${target.id}`;
+    if (chapter) {
+      li.dataset.chapter = chapter.id;
+      link.append(Object.assign(document.createElement('span'), { className: 'spy-chapter', textContent: chapter.dataset.navLabel }), ' ');
+    }
+    link.append(Object.assign(document.createElement('span'), { textContent: target.dataset.navLabel }));
+    li.append(link);
+    list.append(li);
+    return { target, li, link };
+  });
+  // Ein Kapitel zeigt bis zu seinem ersten Unterkapitel auf dieses.
+  const marks = spyTargets.map(target => [target, items.findIndex(item => target.contains(item.target))]);
+  let current = -1;
+  let centered = -1;
+  let spyScheduled = false;
+
+  nav.className = 'scrollspy';
+  nav.setAttribute('aria-label', 'Kapitel');
+  nav.append(list);
+  // Nach dem Link «Zum Inhalt», damit dieser der erste Tab-Halt bleibt.
+  (document.querySelector('.skip-link') ?? document.body.firstChild).after(nav);
+
+  function center(index) {
+    const { li } = items[index];
+    centered = index;
+    nav.style.setProperty('--shift', `${nav.clientHeight / 2 - li.offsetTop - li.offsetHeight / 2}px`);
+    items.forEach((item, i) => {
+      item.li.style.setProperty('--d', Math.abs(i - index));
+      item.li.toggleAttribute('data-far', Math.abs(i - index) > 1);
+    });
+  }
+
+  function updateSpy() {
+    spyScheduled = false;
+    const line = window.innerHeight * .4;
+    let index = -1;
+    for (const [target, i] of marks) if (target.getBoundingClientRect().top <= line) index = i;
+    nav.classList.toggle('is-on', index >= 0 && !(footer && footer.getBoundingClientRect().top < window.innerHeight));
+    if (index < 0) return;
+    if (index !== current) {
+      if (current >= 0) {
+        items[current].link.removeAttribute('aria-current');
+        items[current].li.classList.remove('is-current');
+      }
+      current = index;
+      items[index].link.setAttribute('aria-current', 'location');
+      items[index].li.classList.add('is-current');
+    }
+    if (centered !== index && !nav.querySelector(':focus-visible')) center(index);
+  }
+
+  function scheduleSpy() {
+    if (spyScheduled) return;
+    spyScheduled = true;
+    requestAnimationFrame(updateSpy);
+  }
+
+  // Mit der Tastatur wandert das Rad zum fokussierten Eintrag, danach zurück zum aktuellen.
+  nav.addEventListener('focusin', event => {
+    if (event.target.matches(':focus-visible')) center(items.findIndex(item => item.link === event.target));
+  });
+  nav.addEventListener('focusout', () => { centered = -1; scheduleSpy(); });
+
+  // Schmal: die Marke erscheint nur beim Scrollen und ist nicht per Tab erreichbar.
+  const narrow = window.matchMedia('(max-width: 68.75rem)');
+  let idleTimer;
+  function updateNarrow() {
+    nav.inert = narrow.matches;
+    nav.classList.toggle('is-idle', narrow.matches);
+  }
+  function wake() {
+    if (!narrow.matches) return;
+    nav.classList.remove('is-idle');
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => nav.classList.add('is-idle'), 1200);
+  }
+
+  window.addEventListener('scroll', () => { scheduleSpy(); wake(); }, { passive: true });
+  window.addEventListener('resize', () => { centered = -1; scheduleSpy(); });
+  narrow.addEventListener('change', updateNarrow);
+  updateNarrow();
+  updateSpy();
 }
