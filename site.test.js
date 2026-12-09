@@ -74,7 +74,18 @@ test('the homepage keeps its interactive elements', () => {
   assert.equal((html.match(/class="hero-flag"/g) ?? []).length, 2);
   assert.equal((html.match(/class="hero-people"/g) ?? []).length, 2);
   assert.equal((html.match(/class="plot-index" type="range"/g) ?? []).length, 5);
-  assert.equal((html.match(/data-map-place="\w+" role="button" tabindex="0"/g) ?? []).length, 6);
+  // Weltkarte: 2 Länder und 4 Orte. Je eine Länderkarte: das Land und 2 Orte, mit eigener Auswahl.
+  assert.equal((html.match(/data-map-place="\w+" role="button" tabindex="0"/g) ?? []).length, 12);
+  for (const [id, places] of [['indien', ['india', 'nhava', 'bengaluru']], ['china', ['china', 'shenzhen', 'yangshan']]]) {
+    const geo = html.slice(html.indexOf(`id="${id}-geografie"`), html.indexOf(`id="${id}-reformen"`));
+    assert.match(geo, /<svg class="world-map-graphic locator-graphic"/, id);
+    assert.doesNotMatch(geo, /<img /, id);
+    for (const place of places) assert.match(geo, new RegExp(`data-map-place="${place}" role="button" tabindex="0" aria-controls="${id}-karte-auswahl"`), place);
+    assert.match(geo, new RegExp(`class="map-selection" id="${id}-karte-auswahl" aria-live="polite"`), id);
+  }
+  // Wiederhergestellte Bewegungen aus der alten Startseite.
+  assert.match(html, /id="vergleich-kriterien"[^]*class="baseline-box story-card" data-reveal[^]*class="energy-pair" data-spread[^]*id="co2-vergleich"/);
+  assert.match(html, /id="quintessenz"[^]*class="export-scenes" data-spread>[^]*bengaluru\.webp[^]*textilfabrik\.webp[^]*id="schweiz"/);
   assert.equal((html.match(/<button type="button" class="flow-icon"/g) ?? []).length, 6);
   assert.match(html, /<dialog class="story-info" id="story-info"/);
   assert.match(html, /data-count="13862"/);
@@ -110,8 +121,8 @@ test('the same figures show the same values everywhere', () => {
   const html = read('index.html');
   const fazit = html.slice(html.indexOf('id="leitfragen"'));
   // CO₂ 2024: metric rows, widget table and Fazit.
-  assert.match(html, /<dt>CO₂ gesamt<\/dt><dd class="metric-value">3\.18</);
-  assert.match(html, /<dt>CO₂ gesamt<\/dt><dd class="metric-value">12\.40</);
+  assert.match(html, /<dt>CO₂ gesamt<\/dt><dd class="metric-value"><span class="sr-only">3\.18<\/span><span class="count-up" data-count="3\.18"/);
+  assert.match(html, /<dt>CO₂ gesamt<\/dt><dd class="metric-value"><span class="sr-only">12\.40<\/span><span class="count-up" data-count="12\.40"/);
   assert.match(fazit, /auf 3\.18 Milliarden Tonnen[^<]*auf 12\.40 Milliarden Tonnen/);
   // Count-ups match the comparison table (Einwohner 1990, BIP pro Kopf 2025).
   const table = html.slice(html.indexOf('id="kriterien-caption"'));

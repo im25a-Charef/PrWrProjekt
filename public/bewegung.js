@@ -3,7 +3,12 @@ const hero = document.querySelector('.hero');
 const stage = hero?.querySelector('.hero-layout');
 const statement = document.querySelector('.story-statement');
 const cardGroups = document.querySelectorAll('[data-spread]');
-const number = new Intl.NumberFormat('de-CH', { maximumFractionDigits: 0 });
+// Zählwerte behalten die Nachkommastellen aus data-count, z. B. "27.6" oder "12.40".
+const formats = [0, 1, 2, 3].map(digits => new Intl.NumberFormat('de-CH', { minimumFractionDigits: digits, maximumFractionDigits: digits }));
+const showCount = (counter, share) => {
+  const digits = (counter.dataset.count.split('.')[1] ?? '').length;
+  counter.textContent = formats[digits].format(Number(counter.dataset.count) * share);
+};
 const clamp = value => Math.min(1, Math.max(0, value));
 
 const comparison = document.querySelector('#co2-vergleich');
@@ -31,6 +36,18 @@ if (comparison) {
   });
   form.hidden = false;
 }
+
+// Langsameres Mausrad, damit Hero und Kartenbewegungen über mehr Rastschritte laufen.
+// Dialog, Tabellen-Scrollboxen und Formularfelder scrollen weiter normal.
+window.addEventListener('wheel', event => {
+  if (!motion.matches || !event.cancelable || event.ctrlKey || event.shiftKey ||
+      Math.abs(event.deltaX) >= Math.abs(event.deltaY) || event.target.closest?.('dialog[open], .table-scroll, select, textarea')) return;
+
+  const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
+    : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? window.innerHeight : 1;
+  event.preventDefault();
+  window.scrollBy({ top: event.deltaY * unit * 0.65, behavior: 'instant' });
+}, { passive: false });
 
 if (stage) {
   let scheduled = false;
@@ -80,58 +97,60 @@ if (stage) {
 }
 
 const storyInfo = document.querySelector('#story-info');
+const compactMap = window.matchMedia('(max-width: 43rem), (hover: none)');
+let opener;
+
+function openInfo(trigger) {
+  opener = trigger;
+  storyInfo.querySelector('h2').textContent = trigger.dataset.infoTitle;
+  storyInfo.querySelector('p').textContent = trigger.dataset.infoText;
+  storyInfo.showModal();
+}
+
 if (storyInfo) {
-  const heading = storyInfo.querySelector('h2');
-  const description = storyInfo.querySelector('p');
-  const map = document.querySelector('.world-map-graphic');
-  const mapDetails = document.querySelector('.map-selection > div');
-  const compactMap = window.matchMedia('(max-width: 43rem), (hover: none)');
-  let opener;
-  let selectedPlace;
-
-  function openInfo(trigger) {
-    opener = trigger;
-    heading.textContent = trigger.dataset.infoTitle;
-    description.textContent = trigger.dataset.infoText;
-    storyInfo.showModal();
+  for (const trigger of document.querySelectorAll('[data-info-title]:not([data-map-place])')) {
+    trigger.addEventListener('click', () => openInfo(trigger));
   }
-
-  function selectOnMap(place) {
-    selectedPlace?.removeAttribute('data-selected');
-    selectedPlace = selectedPlace === place ? undefined : place;
-    mapDetails.hidden = !selectedPlace;
-    if (!selectedPlace) return;
-
-    selectedPlace.setAttribute('data-selected', '');
-    mapDetails.querySelector('h4').textContent = selectedPlace.dataset.infoTitle;
-    mapDetails.querySelector('p').textContent = selectedPlace.dataset.infoText;
-  }
-
-  for (const trigger of document.querySelectorAll('[data-info-title]')) {
-    trigger.addEventListener('click', event => {
-      if (trigger.hasAttribute('data-map-place') && (compactMap.matches || event.pointerType === 'touch')) {
-        selectOnMap(trigger);
-      } else {
-        openInfo(trigger);
-      }
-    });
-    if (trigger instanceof SVGElement) {
-      trigger.addEventListener('pointerenter', event => {
-        if (!compactMap.matches && event.pointerType !== 'touch') trigger.setAttribute('data-hovered', '');
-      });
-      trigger.addEventListener('pointerleave', () => trigger.removeAttribute('data-hovered'));
-      trigger.addEventListener('keydown', event => {
-        if (event.key !== 'Enter' && event.key !== ' ') return;
-        event.preventDefault();
-        if (compactMap.matches) selectOnMap(trigger);
-        else openInfo(trigger);
-      });
-    }
-  }
-  map?.addEventListener('click', event => {
-    if (selectedPlace && !event.target.closest('[data-map-place]')) selectOnMap();
-  });
   storyInfo.addEventListener('close', () => opener?.focus({ preventScroll: true }));
+}
+
+// Jede Karte hat ihre eigene Auswahl. Die Weltkarte öffnet am Desktop den Dialog,
+// die Länderkarten zeigen die Auswahl immer unter der Karte.
+for (const map of document.querySelectorAll('.world-map-graphic')) {
+  const details = map.closest('figure').querySelector('.map-selection > div');
+  const usesDialog = Boolean(storyInfo) && !map.classList.contains('locator-graphic');
+  const opensDialog = event => usesDialog && !compactMap.matches && event.pointerType !== 'touch';
+  let selected;
+
+  function select(place) {
+    selected?.removeAttribute('data-selected');
+    selected = selected === place ? undefined : place;
+    details.hidden = !selected;
+    if (!selected) return;
+    selected.setAttribute('data-selected', '');
+    details.querySelector('h4').textContent = selected.dataset.infoTitle;
+    details.querySelector('p').textContent = selected.dataset.infoText;
+  }
+
+  for (const place of map.querySelectorAll('[data-map-place]')) {
+    place.addEventListener('click', event => {
+      if (opensDialog(event)) openInfo(place);
+      else select(place);
+    });
+    place.addEventListener('pointerenter', event => {
+      if (!compactMap.matches && event.pointerType !== 'touch') place.setAttribute('data-hovered', '');
+    });
+    place.addEventListener('pointerleave', () => place.removeAttribute('data-hovered'));
+    place.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      if (opensDialog(event)) openInfo(place);
+      else select(place);
+    });
+  }
+  map.addEventListener('click', event => {
+    if (selected && !event.target.closest('[data-map-place]')) select();
+  });
 }
 
 for (const plot of document.querySelectorAll('.plot-area')) {
@@ -218,9 +237,7 @@ if ('IntersectionObserver' in window) {
     function countFrame(now) {
       const progress = clamp((now - started) / 1350);
       const eased = 1 - (1 - progress) ** 2.3;
-      for (const counter of counters) {
-        counter.textContent = number.format(Number(counter.dataset.count) * eased);
-      }
+      for (const counter of counters) showCount(counter, eased);
       if (progress < 1) countFrames.set(element, requestAnimationFrame(countFrame));
       else countFrames.delete(element);
     }
@@ -232,9 +249,7 @@ if ('IntersectionObserver' in window) {
     element.classList.remove('is-visible');
     cancelAnimationFrame(countFrames.get(element));
     countFrames.delete(element);
-    for (const counter of element.querySelectorAll('[data-count]')) {
-      counter.textContent = number.format(motion.matches ? 0 : Number(counter.dataset.count));
-    }
+    for (const counter of element.querySelectorAll('[data-count]')) showCount(counter, motion.matches ? 0 : 1);
   }
 
   function updateMotion() {
@@ -261,24 +276,35 @@ if (spyTargets.length) {
   const footer = document.querySelector('.site-footer');
   const nav = document.createElement('nav');
   const list = document.createElement('ol');
-  const items = spyTargets.filter(target => !target.classList.contains('chapter')).map(target => {
-    const chapter = target.closest('.chapter');
-    const li = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = `#${target.id}`;
-    if (chapter) {
-      li.dataset.chapter = chapter.id;
-      link.append(Object.assign(document.createElement('span'), { className: 'spy-chapter', textContent: chapter.dataset.navLabel }), ' ');
+  const make = (tag, className, text) => Object.assign(document.createElement(tag), className ? { className } : {}, text ? { textContent: text } : {});
+  const groups = new Map();
+  const items = [];
+
+  // Kapitel werden zu Gruppen mit kleinem Titel, ihre Unterkapitel zu Einträgen.
+  for (const target of spyTargets) {
+    if (target.classList.contains('chapter')) {
+      const group = make('li', 'spy-group');
+      const label = make('span', 'spy-group-label', target.dataset.navLabel);
+      label.setAttribute('aria-hidden', 'true');
+      group.dataset.chapter = target.id;
+      group.append(label, make('ol'));
+      list.append(group);
+      groups.set(target, group.lastChild);
+      continue;
     }
-    link.append(Object.assign(document.createElement('span'), { textContent: target.dataset.navLabel }));
+    const chapter = target.closest('.chapter');
+    const li = make('li', 'spy-item');
+    const link = make('a');
+    link.href = `#${target.id}`;
+    if (chapter) link.append(make('span', 'spy-chapter', chapter.dataset.navLabel), ' ');
+    link.append(make('span', '', target.dataset.navLabel));
     li.append(link);
-    list.append(li);
-    return { target, li, link };
-  });
+    (groups.get(chapter) ?? list).append(li);
+    items.push({ target, li, link });
+  }
   // Ein Kapitel zeigt bis zu seinem ersten Unterkapitel auf dieses.
   const marks = spyTargets.map(target => [target, items.findIndex(item => target.contains(item.target))]);
   let current = -1;
-  let centered = -1;
   let spyScheduled = false;
 
   nav.className = 'scrollspy';
@@ -287,33 +313,20 @@ if (spyTargets.length) {
   // Nach dem Link «Zum Inhalt», damit dieser der erste Tab-Halt bleibt.
   (document.querySelector('.skip-link') ?? document.body.firstChild).after(nav);
 
-  function center(index) {
-    const { li } = items[index];
-    centered = index;
-    nav.style.setProperty('--shift', `${nav.clientHeight / 2 - li.offsetTop - li.offsetHeight / 2}px`);
-    items.forEach((item, i) => {
-      item.li.style.setProperty('--d', Math.abs(i - index));
-      item.li.toggleAttribute('data-far', Math.abs(i - index) > 1);
-    });
-  }
-
   function updateSpy() {
     spyScheduled = false;
     const line = window.innerHeight * .4;
     let index = -1;
     for (const [target, i] of marks) if (target.getBoundingClientRect().top <= line) index = i;
     nav.classList.toggle('is-on', index >= 0 && !(footer && footer.getBoundingClientRect().top < window.innerHeight));
-    if (index < 0) return;
-    if (index !== current) {
-      if (current >= 0) {
-        items[current].link.removeAttribute('aria-current');
-        items[current].li.classList.remove('is-current');
-      }
-      current = index;
-      items[index].link.setAttribute('aria-current', 'location');
-      items[index].li.classList.add('is-current');
+    if (index < 0 || index === current) return;
+    if (current >= 0) {
+      items[current].link.removeAttribute('aria-current');
+      items[current].li.classList.remove('is-current');
     }
-    if (centered !== index && !nav.querySelector(':focus-visible')) center(index);
+    current = index;
+    items[index].link.setAttribute('aria-current', 'location');
+    items[index].li.classList.add('is-current');
   }
 
   function scheduleSpy() {
@@ -322,14 +335,8 @@ if (spyTargets.length) {
     requestAnimationFrame(updateSpy);
   }
 
-  // Mit der Tastatur wandert das Rad zum fokussierten Eintrag, danach zurück zum aktuellen.
-  nav.addEventListener('focusin', event => {
-    if (event.target.matches(':focus-visible')) center(items.findIndex(item => item.link === event.target));
-  });
-  nav.addEventListener('focusout', () => { centered = -1; scheduleSpy(); });
-
   // Schmal: die Marke erscheint nur beim Scrollen und ist nicht per Tab erreichbar.
-  const narrow = window.matchMedia('(max-width: 68.75rem)');
+  const narrow = window.matchMedia('(max-width: 68.74rem)');
   let idleTimer;
   function updateNarrow() {
     nav.inert = narrow.matches;
@@ -343,7 +350,7 @@ if (spyTargets.length) {
   }
 
   window.addEventListener('scroll', () => { scheduleSpy(); wake(); }, { passive: true });
-  window.addEventListener('resize', () => { centered = -1; scheduleSpy(); });
+  window.addEventListener('resize', scheduleSpy);
   narrow.addEventListener('change', updateNarrow);
   updateNarrow();
   updateSpy();
