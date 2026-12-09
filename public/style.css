@@ -36,9 +36,9 @@ h1, h2, h3, h4, h5, p { margin: 0; }
 .hero-flag, .hero-people { position: absolute; left: 0; width: 100%; display: block; overflow: hidden; }
 .hero-flag { top: 0; height: 69%; transform-origin: top center; mask-image: linear-gradient(#000 0 53%,transparent 100%); }
 .hero-people { bottom: 0; height: 70%; transform-origin: bottom center; mask-image: linear-gradient(#000 0 76%,transparent 100%); }
-.hero-copy::before { content: ''; position: absolute; inset: -45% -8%; z-index: -1; pointer-events: none; background: radial-gradient(ellipse,#000e 20%,#0009 55%,transparent 78%); }
-.hero-copy { position: relative; isolation: isolate; width: min(94%, 90rem); text-align: center; text-shadow: 0 0 .6em #000a; opacity: var(--title-visibility, 0); }
-.hero h1 { font-size: clamp(3.4rem, 8.1vw, 9.5rem); font-weight: 850; line-height: .91; letter-spacing: -.068em; text-transform: uppercase; }
+.hero-copy::before { content: ''; position: absolute; inset: -45% -8%; z-index: -1; pointer-events: none; background: radial-gradient(ellipse,#000b,transparent 72%); }
+.hero-copy { position: relative; isolation: isolate; width: min(90%, 62rem); text-align: center; opacity: var(--title-visibility, 0); }
+.hero h1 { font-size: clamp(3.4rem, 8.1vw, 8.6rem); font-weight: 850; line-height: .91; letter-spacing: -.068em; text-transform: uppercase; }
 .hero h1 span { color: #c0ada5; font-size: .45em; text-transform: lowercase; }
 .hero-copy p { margin: 1rem auto 0; max-width: 26rem; color: #cfc1b6; text-wrap: balance; }
 .hero-scroll { position: absolute; bottom: clamp(1.5rem, 6svh, 4.4rem); display: grid; place-items: center; width: 3.45rem; height: 3.45rem; border-radius: 50%; border: 1px solid #c0aea45c; background: #080808aa; color: var(--text); opacity: var(--scroll-hint, 1); }
@@ -143,8 +143,8 @@ h1, h2, h3, h4, h5, p { margin: 0; }
 .world-map-graphic :is(.map-leader,.map-label) { visibility: hidden; pointer-events: none; }
 .world-map-graphic .map-country-label { pointer-events: none; }
 .world-map-graphic .map-marker:is([data-hovered],:focus-visible,[data-selected]) > :is(.map-leader,.map-label),
-.world-map-graphic:has([data-map-place="india"]:is([data-hovered],:focus-visible,[data-selected])) .map-label[data-map-country="india"],
-.world-map-graphic:has([data-map-place="china"]:is([data-hovered],:focus-visible,[data-selected])) .map-label[data-map-country="china"] { visibility: visible; }
+.world-map-graphic:has([data-map-place="india"]:is([data-hovered],:focus-visible,[data-selected])) [data-map-country="india"],
+.world-map-graphic:has([data-map-place="china"]:is([data-hovered],:focus-visible,[data-selected])) [data-map-country="china"] { visibility: visible; }
 .world-map-graphic .map-label { pointer-events: visible; }
 .world-map figcaption { margin: .55rem auto 0; max-width: 52rem; }
 .map-selection > div:not([hidden]) { max-width: 60ch; margin-block: .65rem; padding-inline-start: .9rem; border-inline-start: 1px solid var(--line); }
@@ -180,9 +180,7 @@ h1, h2, h3, h4, h5, p { margin: 0; }
 .comparison { width: min(90%,56rem); margin-inline: auto; scroll-margin-top: 1rem; }
 .metric-form:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-block: 1.15rem 1.75rem; }
 .metric-form label { font-weight: 650; }
-.metric-form select, .metric-form button { min-height: 2.75rem; border: 1px solid #746663; border-radius: 2rem; padding: .5rem 1rem; font: inherit; background: var(--surface); }
-.metric-form button { background: #292020; color: var(--text); font-weight: 700; cursor: pointer; }
-.metric-form button:hover { background: #392929; }
+.metric-form select { min-height: 2.75rem; border: 1px solid #746663; border-radius: 2rem; padding: .5rem 1rem; font: inherit; background: var(--surface); }
 .chart-unit { font-size: .9rem; }
 .chart { --year: 3.8rem; margin-block: .5rem 1.75rem; }
 .chart-scale { display: flex; justify-content: space-between; margin-left: var(--year); color: var(--muted); font-size: .78rem; }
@@ -422,10 +420,6 @@ td:is(.value-india, .value-china) { font-weight: 700; font-variant-numeric: tabu
   [data-spread] > :last-child { translate: calc(-1 * var(--gap-travel)) 0; }
 }
 
-@media (min-width: 43.01rem) {
-  .hero h1 { white-space: nowrap; }
-}
-
 @media (max-width: 62rem) {
   .subsection-body, .swiss-figures, .answer-list { grid-template-columns: minmax(0, 1fr); }
 }
@@ -436,8 +430,6 @@ td:is(.value-india, .value-china) { font-weight: 700; font-variant-numeric: tabu
   .hero-people { height: 64%; }
   .hero h1 { font-size: clamp(2.7rem, 11vw, 4.8rem); }
   .hero-copy p { margin-top: .75rem; font-size: .94rem; }
-  /* Unten über der Kleidung statt über den Gesichtern, mit Platz für den Scroll-Hinweis */
-  .hero-copy { align-self: end; margin-bottom: calc(clamp(1.5rem, 6svh, 4.4rem) + 4.75rem); }
   .story-statement { font-size: clamp(2rem, 8.9vw, 3.15rem); }
   .history-timeline, .swiss-pair, .port-scene, .answer-list { grid-template-columns: 1fr; gap: 1.6rem; }
   .answer-card:first-child { grid-column: auto; }

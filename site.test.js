@@ -90,7 +90,8 @@ test('the CO₂ comparison includes its units, sources and values', () => {
   assert.match(html, /<script src="public\/bewegung\.js" defer><\/script>/);
   assert.match(js, /querySelector\('#co2-vergleich'\)/);
   assert.match(html, /id="vergleich-kriterien"[^]*id="co2-vergleich"[^]*id="quintessenz"/);
-  assert.match(html, /<form action="#co2-vergleich" method="get" class="metric-form" hidden>/);
+  // Die Auswahl wechselt sofort, darum gibt es keinen Absenden-Knopf.
+  assert.match(html, /<form action="#co2-vergleich" method="get" class="metric-form" hidden>\s*<label for="kennzahl">[^<]+<\/label>\s*<select id="kennzahl" name="kennzahl">[^]*?<\/select>\s*<\/form>/);
   assert.match(html, /<details data-kennzahl="gesamt"[^>]*>[\s\S]*?grapher\/annual-co2-emissions-per-country/);
   assert.match(html, /<details data-kennzahl="pro-kopf" hidden[^>]*>[\s\S]*?grapher\/co-emissions-per-capita/);
   assert.match(html, /<div data-kennzahl="gesamt">[\s\S]*?Milliarden Tonnen[\s\S]*?2024<\/th><td>3\.18<\/td><td>12\.40/);
